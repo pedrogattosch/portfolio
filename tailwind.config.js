@@ -7,19 +7,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: "var(--bg)", panel: "var(--panel)", line: "var(--line)",
-        lineStrong: "var(--line-strong)", text: "var(--text)",
-        muted: "var(--muted)", faint: "var(--faint)",
-        accent: "var(--accent)", accentSoft: "var(--accent-soft)",
-        chip: "var(--chip)",
+        bg: "var(--bg)", surface: "var(--surface)", field: "var(--field)",
+        bubble: "var(--bubble)", line: "var(--line)", lineStrong: "var(--line-strong)",
+        text: "var(--text)", soft: "var(--soft)", muted: "var(--muted)",
+        faint: "var(--faint)", btn: "var(--btn)", btnText: "var(--btn-text)",
       },
       fontFamily: {
-        sans: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
-        mono: ['"IBM Plex Mono"', "monospace"],
+        sans: ['"Space Grotesk"', '"Helvetica Neue"', "Arial", "sans-serif"],
+        mono: ['"JetBrains Mono"', "Menlo", "monospace"],
+        em: ['"Instrument Sans"', "sans-serif"],
       },
-      maxWidth: { shell: "1120px" },
+      maxWidth: { shell: "1040px", content: "760px" },
     },
   },
   plugins: [],
 }
-

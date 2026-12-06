@@ -1,8 +1,12 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import { educations } from "../components/Education";
 import { experiences } from "../components/Experience";
 import { resumeProjects } from "../components/Projects";
 import { technologyCategories } from "../components/Technologies";
+import LanguageToggle from "../components/LanguageToggle";
+import ThemeToggle from "../components/ThemeToggle";
+import { primaryActionClass } from "../components/ui/styles";
 import { useLanguage } from "../hooks/useLanguage";
 import "./Resume.css";
 
@@ -28,23 +32,6 @@ const summaries = {
       "71% to 85%",
       "winning MVP at Start Farm 2026",
     ],
-  },
-};
-
-const educations = {
-  pt: {
-    institution: "UTFPR",
-    degree: "Engenharia de computação",
-    start: "Mar/2023",
-    end: "Jul/2028 (previsão)",
-    location: "Toledo, PR",
-  },
-  en: {
-    institution: "UTFPR",
-    degree: "Computer Engineering",
-    start: "Mar/2023",
-    end: "Jul/2028 (expected)",
-    location: "Toledo, PR, Brazil",
   },
 };
 
@@ -129,22 +116,25 @@ function Resume() {
   }, []);
 
   return (
-    <div className="cv-page min-h-screen bg-white font-sans text-[#111]">
-      <div className="cv-bar mx-auto grid w-[8.5in] max-w-full gap-2.5 bg-white px-4 pb-1 pt-4 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-0">
-        <button
-          onClick={() => window.print()}
-          className="w-full rounded-md border border-white/15 bg-[#111] px-[18px] py-2.5 text-[13.5px] font-medium text-white sm:w-auto"
-        >
-          {pt ? "salvar currículo" : "save resume"}
-        </button>
-        <div className="flex items-center justify-between gap-4 sm:justify-end">
-          <ResumeLanguageToggle lang={lang} />
-          <Link to="/" className="text-[13px] text-[#111]">
-            ← {pt ? "voltar ao site" : "back to site"}
-          </Link>
+    <div className="cv-page min-h-screen bg-bg pb-10 font-sans text-text">
+      <div className="cv-bar mx-auto flex w-[8.5in] max-w-full flex-wrap items-center justify-between gap-3 px-3 py-5 sm:px-0">
+        <Link to="/" className="inline-flex min-h-11 items-center font-mono text-[13px] text-faint transition hover:text-text">
+          ← {pt ? "voltar ao portfólio" : "back to portfolio"}
+        </Link>
+        <div className="flex items-center gap-2.5">
+          <LanguageToggle />
+          <ThemeToggle />
+          <button onClick={() => window.print()} className={primaryActionClass}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 4v11" />
+              <path d="M7 10l5 5 5-5" />
+              <path d="M5 20h14" />
+            </svg>
+            {pt ? "Salvar em PDF" : "Save as PDF"}
+          </button>
         </div>
       </div>
-      <div className="cv-sheet">
+      <div className="cv-sheet text-[#111]">
         <h1 className="text-[27px] font-bold leading-[1.15] tracking-[-.01em]">
           Pedro Miguel Gatto Schardong
         </h1>
@@ -220,19 +210,6 @@ function Resume() {
         </div>
       </div>
     </div>
-  );
-}
-
-function ResumeLanguageToggle({ lang }) {
-  const { setLang } = useLanguage();
-  return (
-    <button
-      onClick={() => setLang(lang === "pt" ? "en" : "pt")}
-      className="h-9 rounded-lg border border-[#111] bg-white px-2.5 text-[11px] text-[#111]"
-      aria-label={lang === "pt" ? "Alternar idioma" : "Switch language"}
-    >
-      {lang.toUpperCase()}
-    </button>
   );
 }
 
