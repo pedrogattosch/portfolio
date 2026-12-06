@@ -31,6 +31,7 @@ Portfólio pessoal desenvolvido com React e Vite para apresentar projetos, tecno
     │   ├── AboutMe.jsx
     │   ├── Certifications.jsx
     │   ├── Contact.jsx
+    │   ├── Education.jsx
     │   ├── Experience.jsx
     │   ├── Footer.jsx
     │   ├── Header.jsx
@@ -43,19 +44,29 @@ Portfólio pessoal desenvolvido com React e Vite para apresentar projetos, tecno
     │   └── ThemeToggle.jsx
     ├── contexts
     ├── hooks
+    ├── pages
+    ├── services
     ├── styles
     └── utils
 ```
 
 ## Seções
 
-- `Introduction`: apresentação inicial e links profissionais.
-- `Projects`: lista de projetos, incluindo o projeto principal.
-- `Technologies`: tecnologias organizadas por categoria.
-- `Experience`: experiências profissionais.
-- `Certifications`: certificações.
-- `AboutMe`: resumo pessoal.
-- `Contact`: página de contato acessada pela rota `/contato`.
+- `Introduction`: chat de abertura, em que o visitante pergunta sobre mim. As respostas vêm de `src/services/chat.js`.
+- `AboutMe`: trajetória em linha do tempo.
+- `Experience`: experiências profissionais, com as métricas de cada entrega.
+- `Projects`: o Orquestra em destaque e os demais projetos.
+- `Technologies`: habilidades por categoria.
+- `Education`: formação acadêmica.
+- `Certifications`: certificados.
+- `Contact`: links e formulário de contato, no fim da página.
+- `Resume`: página de currículo na rota `/curriculo`, montada com os mesmos dados das seções.
+
+O site tem tema escuro e claro e versão em português e inglês.
+
+## Chat
+
+Hoje o chat responde por palavras-chave, com respostas fixas em `src/services/chat.js`. Para ligar um modelo com RAG, troque o corpo de `askPortfolio(question, lang)` por uma chamada à API mantendo a mesma assinatura.
 
 ## Execução
 

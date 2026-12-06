@@ -1,7 +1,14 @@
-import { Link } from "react-router-dom";
 import { useLanguage } from "../hooks/useLanguage";
+import { contentClass } from "./ui/styles";
+
 function Footer() {
   const { lang } = useLanguage();
-  return <footer className="border-t border-line"><div className="shell-padding mx-auto flex max-w-shell flex-col items-start gap-2 px-8 py-6 font-mono text-xs text-faint sm:flex-row sm:items-center sm:justify-between md:py-7"><span>© Pedro Miguel 2026</span><Link to="/curriculo" className="hover:text-text">{lang === "pt" ? "Currículo ↗" : "Resume ↗"}</Link></div></footer>;
+  return (
+    <footer className={`${contentClass} flex flex-wrap justify-between gap-2 pb-10 pt-14 font-mono text-[12.5px] text-faint`}>
+      <span>@pedrogattosch</span>
+      <span>{lang === "pt" ? "Toledo, PR · Brasil" : "Toledo, PR · Brazil"}</span>
+    </footer>
+  );
 }
+
 export default Footer;

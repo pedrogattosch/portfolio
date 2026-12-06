@@ -24,6 +24,10 @@ export function ThemeProvider({ children }) {
   }, [theme]);
 
   function toggleTheme() {
+    // Liga a transição de cores só durante a troca, para não pesar no resto da página.
+    const root = document.documentElement;
+    root.classList.add("theme-transition");
+    window.setTimeout(() => root.classList.remove("theme-transition"), 400);
     setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
   }
 

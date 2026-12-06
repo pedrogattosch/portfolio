@@ -1,5 +1,6 @@
-import { Fragment } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "../hooks/useLanguage";
+import { prefersReducedMotion } from "../utils/motion";
 import Section from "./ui/Section";
 
 const events = {
@@ -27,7 +28,7 @@ const events = {
   ],
   en: [
     [
-      "Ago. 2026",
+      "Aug. 2026",
       "I co-founded Aquametria after our team's MVP won first place at Start Farm 2026. The company was later incubated at UTFPR's SprinT to develop technology solutions for aquaculture.",
     ],
     [
@@ -48,60 +49,67 @@ const events = {
     ],
   ],
 };
+// Ponto da tela em que a linha "alcança" o conteúdo, em fração da altura da janela.
+const TRIGGER = 0.6;
+
 function AboutMe() {
   const { lang } = useLanguage();
+  const items = events[lang];
+  const listRef = useRef(null);
+  const dotRefs = useRef([]);
+  const [line, setLine] = useState({ top: 0, total: 0, filled: 0, dots: [] });
+
+  // A linha cresce conforme a página rola e acende cada ponto que alcança.
+  useEffect(() => {
+    let frame = null;
+    const update = () => {
+      frame = null;
+      const list = listRef.current;
+      const dots = dotRefs.current.filter(Boolean);
+      if (!list || dots.length === 0) return;
+      const listTop = list.getBoundingClientRect().top;
+      const centers = dots.map((dot) => {
+        const rect = dot.getBoundingClientRect();
+        return rect.top + rect.height / 2 - listTop;
+      });
+      const top = centers[0];
+      const total = centers[centers.length - 1] - top;
+      const reached = window.innerHeight * TRIGGER - (listTop + top);
+      const filled = prefersReducedMotion() ? total : Math.min(total, Math.max(0, reached));
+      setLine({ top, total, filled, dots: centers.map((center) => center - top <= filled + 0.5) });
+    };
+    const schedule = () => {
+      if (frame === null) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame !== null) cancelAnimationFrame(frame);
+    };
+  }, [lang]);
+
   return (
-    <Section
-      id="sobre-mim"
-      title={lang === "pt" ? "Sobre mim" : "About me"}
-      index="05"
-    >
-      <div className="grid grid-cols-[22px_minmax(0,1fr)] gap-x-3.5 md:grid-cols-[92px_26px_minmax(0,1fr)] md:gap-x-5">
-        {events[lang].map(([date, text], index) => {
-          const first = index === 0;
-          const last = index === events[lang].length - 1;
-          return (
-            <Fragment key={date}>
-              <div className="hidden pb-[30px] pt-6 text-right font-mono text-[13px] font-semibold tracking-[.1em] text-accentSoft md:block">
-                {date}
-              </div>
-              <div className="relative flex justify-center">
-                <span
-                  className="absolute w-px bg-lineStrong md:hidden"
-                  style={{
-                    top: first ? "9px" : 0,
-                    bottom: last ? "auto" : 0,
-                    height: last ? "9px" : "auto",
-                  }}
-                />
-                <span
-                  className="absolute hidden w-px bg-lineStrong md:block"
-                  style={{
-                    top: first ? "31px" : 0,
-                    bottom: last ? "auto" : 0,
-                    height: last ? "31px" : "auto",
-                  }}
-                />
-                <span
-                  className="relative mt-1 h-[11px] w-[11px] rounded-full border-2 border-accent md:mt-[26px]"
-                  style={{
-                    background: first ? "var(--accent)" : "var(--bg)",
-                    boxShadow: "0 0 0 5px var(--accent-bg)",
-                  }}
-                />
-              </div>
-              <div className="pb-[26px] md:pb-[30px] md:pt-5">
-                <div className="font-mono text-[13px] font-semibold tracking-[.1em] text-accentSoft md:hidden">
-                  {date}
-                </div>
-                <p className="mt-2 max-w-[74ch] text-[14.5px] leading-[1.8] text-muted md:mt-0">
-                  {text}
-                </p>
-              </div>
-            </Fragment>
-          );
-        })}
-      </div>
+    <Section id="trajetoria" title={lang === "pt" ? "Trajetória" : "Journey"}>
+      <ol ref={listRef} className="relative">
+        <span aria-hidden="true" className="absolute left-[5px] w-px bg-lineStrong" style={{ top: line.top, height: line.total }} />
+        <span aria-hidden="true" className="absolute left-[5px] w-px bg-text" style={{ top: line.top, height: line.filled }} />
+        {items.map(([date, text], index) => (
+          <li key={date} className="relative flex gap-5">
+            <span
+              ref={(element) => (dotRefs.current[index] = element)}
+              aria-hidden="true"
+              className={`mt-[7px] h-[11px] w-[11px] shrink-0 rounded-full border-[1.5px] transition-colors duration-300 ${line.dots[index] ? "border-text bg-text" : "border-lineStrong bg-bg"}`}
+            />
+            <div className="flex min-w-0 flex-1 flex-col gap-1 pb-7">
+              <span className="font-mono text-[12.5px] leading-[1.9] text-faint">{date}</span>
+              <p className="text-[16.5px] leading-relaxed text-soft">{text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }
