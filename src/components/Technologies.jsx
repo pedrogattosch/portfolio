@@ -7,28 +7,28 @@ export const technologyCategories = [
   {
     label: { pt: "IA & Dados", en: "AI & Data" },
     skills: {
-      pt: ["Python", "LLMs", "RAG", "Pandas", "NumPy"],
-      en: ["Python", "LLMs", "RAG", "Pandas", "NumPy"],
+      pt: ["Python", "LLMs", "RAG", "Agentes autônomos", "MCP", "Embeddings", "Pandas", "NumPy"],
+      en: ["Python", "LLMs", "RAG", "Autonomous agents", "MCP", "Embeddings", "Pandas", "NumPy"],
     },
   },
   {
     label: { pt: "Front-end", en: "Front-end" },
-    skills: ["React", "JavaScript", "Tailwind CSS"],
+    skills: ["React", "TypeScript", "JavaScript", "Tailwind CSS"],
   },
   {
     label: { pt: "Back-end", en: "Back-end" },
     skills: {
-      pt: ["APIs REST", "FastAPI"],
-      en: ["APIs REST", "FastAPI"],
+      pt: ["FastAPI", "SQLAlchemy", "Node.js", "APIs REST"],
+      en: ["FastAPI", "SQLAlchemy", "Node.js", "REST APIs"],
     },
   },
   {
     label: { pt: "Banco de dados", en: "Databases" },
-    skills: ["SQL Server", "SQLite", "PostgreSQL"],
+    skills: ["PostgreSQL", "SQL Server", "SQLite"],
   },
   {
     label: { pt: "Ferramentas", en: "Tools" },
-    skills: ["Git", "Docker", "Postman", "Claude Code", "Codex"],
+    skills: ["Git", "GitHub Actions", "Docker", "Postman", "Claude Code", "Codex"],
   },
 ];
 
