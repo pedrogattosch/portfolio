@@ -8,7 +8,7 @@ export const experiences = {
   pt: [
     {
       company: "Inside Sistemas",
-      role: "Analista de IA Júnior III",
+      role: "Analista de IA júnior III",
       start: "Jul/2026",
       end: "Atual",
       location: "Toledo, PR",
@@ -34,14 +34,14 @@ export const experiences = {
           ],
         },
         {
-          text: "Contribuí com o IA HUB, hub de chatbots dos produtos da Inside Sistemas com LLMs e RAG, reduzindo o tempo de resposta de 147 s para 27,8 s (-81%) e os erros de 4,8% para 0,3% e elevando a satisfação com as respostas de 71% para 85%.",
+          text: "Contribuí com o IA Hub, hub de chatbots dos produtos da Inside Sistemas com LLMs e RAG, reduzindo o tempo de resposta de 147 s para 27,8 s (-81%) e os erros de 4,8% para 0,3% e elevando a satisfação com as respostas de 71% para 85%.",
           highlights: ["147 s para 27,8 s (-81%)", "4,8% para 0,3%", "71% para 85%"],
         },
       ],
     },
     {
       company: "Inside Sistemas",
-      role: "Analista de Suporte Estágio",
+      role: "Analista de suporte estagiário",
       start: "Fev/2026",
       end: "Jun/2026",
       location: "Toledo, PR",
@@ -95,7 +95,7 @@ export const experiences = {
           ],
         },
         {
-          text: "Contributed to IA HUB, an LLM and RAG chatbot hub for Inside Sistemas' products, cutting the response time from 147 s to 27.8 s (-81%) and the error rate from 4.8% to 0.3%, and raising answer satisfaction from 71% to 85%.",
+          text: "Contributed to IA Hub, an LLM and RAG chatbot hub for Inside Sistemas' products, cutting the response time from 147 s to 27.8 s (-81%) and the error rate from 4.8% to 0.3%, and raising answer satisfaction from 71% to 85%.",
           highlights: ["147 s to 27.8 s (-81%)", "4.8% to 0.3%", "71% to 85%"],
         },
       ],

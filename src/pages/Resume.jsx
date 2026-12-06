@@ -10,7 +10,7 @@ const fileName = "curriculo_pedro_miguel";
 
 const summaries = {
   pt: {
-    text: "Analista de IA focado em Python, LLMs, RAG e agentes autônomos. Reduzi a mediana de 1ª resposta dos chamados de 2h14 para 1h20 (-40%) com agentes, criei o Data Hub, portal que acompanha +40 mil atividades de 1.335 clientes, e contribuí para elevar a satisfação com o IA HUB de 71% para 85%. Cofundei a Aquametria, MVP campeão do Start Farm 2026.",
+    text: "Analista de IA focado em Python, LLMs, RAG e agentes autônomos. Reduzi a mediana de 1ª resposta dos chamados de 2h14 para 1h20 (-40%) com agentes, criei o Data Hub, portal que acompanha +40 mil atividades de 1.335 clientes, e contribuí para elevar a satisfação com o IA Hub de 71% para 85%. Cofundei a Aquametria, MVP campeão do Start Farm 2026.",
     highlights: [
       "2h14 para 1h20 (-40%)",
       "+40 mil atividades",
@@ -20,7 +20,7 @@ const summaries = {
     ],
   },
   en: {
-    text: "AI analyst focused on Python, LLMs, RAG, and AI agents. I cut the median first response time from 2h14 to 1h20 (-40%) with agents, built Data Hub, a portal tracking more than 40,000 activities for 1,335 clients, and helped raise IA HUB's answer satisfaction from 71% to 85%. Co-founded Aquametria, winning MVP at Start Farm 2026.",
+    text: "AI analyst focused on Python, LLMs, RAG, and AI agents. I cut the median first response time from 2h14 to 1h20 (-40%) with agents, built Data Hub, a portal tracking more than 40,000 activities for 1,335 clients, and helped raise IA Hub's answer satisfaction from 71% to 85%. Co-founded Aquametria, winning MVP at Start Farm 2026.",
     highlights: [
       "2h14 to 1h20 (-40%)",
       "more than 40,000 activities",
@@ -34,7 +34,7 @@ const summaries = {
 const educations = {
   pt: {
     institution: "UTFPR",
-    degree: "Engenharia de Computação",
+    degree: "Engenharia de computação",
     start: "Mar/2023",
     end: "Jul/2028 (previsão)",
     location: "Toledo, PR",
@@ -52,12 +52,12 @@ const certifications = {
   pt: [
     "Python Essentials 1 e 2 - Cisco",
     "Machine Learning with Python - freeCodeCamp",
-    "Bootcamp de Aprendizado de Máquina - LAMIA/UTFPR",
+    "Bootcamp de Aprendizado de Máquina - LAMIA",
   ],
   en: [
     "Python Essentials 1 and 2 - Cisco",
     "Machine Learning with Python - freeCodeCamp",
-    "Machine Learning Bootcamp - LAMIA/UTFPR",
+    "Machine Learning Bootcamp - LAMIA",
   ],
 };
 
@@ -150,7 +150,7 @@ function Resume() {
         </h1>
         <div className="mt-1 text-[13px]">
           {pt
-            ? "Analista de IA | Engenharia de Computação (UTFPR)"
+            ? "Analista de IA | Engenharia de computação (UTFPR)"
             : "AI Analyst | Computer Engineering (UTFPR)"}
         </div>
         <div className="mt-1 text-[12px] leading-[1.5]">
