@@ -40,6 +40,7 @@ const projects = [
   },
   {
     title: "População de Toledo-PR",
+    titleEn: "Population growth modeling for Toledo-PR",
     href: "https://github.com/pedrogattosch/populacao-toledo",
     code: true,
     pt: "Projeção do crescimento populacional da cidade com o modelo logístico de Verhulst.",
@@ -133,7 +134,7 @@ function Projects() {
         {projects.map((project) => (
           <article key={project.title} className="group -mx-3 flex flex-col gap-1.5 border-b border-line px-4 py-6 transition-colors duration-200 hover:bg-surface">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-[19px] font-semibold tracking-[-.01em]">{project.title}</h3>
+              <h3 className="text-[19px] font-semibold tracking-[-.01em]">{lang === "en" && project.titleEn ? project.titleEn : project.title}</h3>
               <a href={project.href} target="_blank" rel="noreferrer" className={`${linkClass} py-1.5 group-hover:text-text`}>
                 {project.code ? codeLabel : projectLabel}
                 <Arrow />

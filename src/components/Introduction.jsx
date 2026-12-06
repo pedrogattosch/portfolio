@@ -107,6 +107,7 @@ function Introduction() {
   const placeholder = useTypedPlaceholder(copy.examples, copy.placeholder);
   const [draft, setDraft] = useState("");
   const [messages, setMessages] = useState([]);
+  const [announcement, setAnnouncement] = useState("");
   const busyRef = useRef(false);
   const timerRef = useRef(null);
   const chatRef = useRef(null);
@@ -137,6 +138,7 @@ function Introduction() {
       if (shown >= answer.length) {
         clearInterval(timerRef.current);
         busyRef.current = false;
+        setAnnouncement(answer);
       }
     }, 16);
   }
@@ -163,7 +165,7 @@ function Introduction() {
             </p>
           </div>
         ) : (
-          <div ref={chatRef} aria-live="polite" className="flex max-h-[52vh] flex-col gap-[22px] overflow-y-auto px-0.5 py-1">
+          <div ref={chatRef} className="flex max-h-[52vh] flex-col gap-[22px] overflow-y-auto px-0.5 py-1">
             {messages.map((message, index) =>
               message.from === "user" ? (
                 <div key={index} className="fade-up max-w-[80%] self-end rounded-[18px] bg-bubble px-[18px] py-3 text-base leading-normal">
@@ -186,6 +188,9 @@ function Introduction() {
             )}
           </div>
         )}
+
+        {/* Só a resposta completa é lida pelo leitor de tela, não cada pedaço que aparece. */}
+        <p aria-live="polite" className="sr-only">{announcement}</p>
 
         <form onSubmit={handleSubmit} className="fade-up delay-1 flex items-center gap-2.5 rounded-[26px] border border-lineStrong bg-field py-2.5 pl-[22px] pr-2.5">
           <label htmlFor="pergunta" className="sr-only">{copy.label}</label>
