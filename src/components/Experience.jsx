@@ -8,40 +8,46 @@ export const experiences = {
   pt: [
     {
       company: "Inside Sistemas",
-      role: "Analista de IA · júnior",
-      start: "jul. 2026",
-      end: "presente",
+      role: "Analista de IA Júnior III",
+      start: "Jul/2026",
+      end: "Atual",
       location: "Toledo, PR",
       featured: true,
       items: [
         {
-          text: "Desenvolvimento do Data Hub, portal interno com SSO e 5 módulos que reúne dados e rotinas dos times, como atividades e playbooks do CS, regras automáticas que criam tarefas e enviam e-mails e controle de acesso por tela.",
-          highlights: ["5 módulos"],
-        },
-        {
-          text: "Desenvolvimento de +5 agentes autônomos para automação e apoio ao suporte na central de atendimento, entre eles o ticket-watcher, que reduziu a mediana de resolução de chamados de 23 horas para 18 horas, o ticket-copilot, com proposta de resolução publicada em +3.000 chamados, e o ticket-resolve, com +50 ações públicas de resolução enviadas ao cliente com base no IA HUB.",
+          text: "Criei o Data Hub, portal com 6 módulos usado por gerentes, gestores, analistas e desenvolvedores, que acompanha 1.335 clientes e +40 mil atividades, dispara campanhas de e-mail e WhatsApp e tem +3.300 acessos por mês.",
           highlights: [
-            "+5 agentes autônomos",
-            "23 horas para 18 horas",
-            "+3.000 chamados",
-            "+50 ações públicas",
+            "6 módulos",
+            "1.335 clientes",
+            "+40 mil atividades",
+            "+3.300 acessos por mês",
           ],
         },
         {
-          text: "Desenvolvimento do IA HUB, hub de chatbots internos com LLMs e RAG, que responde em linguagem natural com base no código e na documentação do produto, com +60 usuários ativos e +300 interações diárias.",
-          highlights: ["+60 usuários ativos", "+300 interações diárias"],
+          text: "Implementei 5 agentes autônomos para o suporte, entre eles o ticket-watcher, que reduziu a mediana de resolução de chamados de 23 horas para 18 horas (-22%), o ticket-resolve, que comentou +800 chamados e enviou +400 respostas públicas ao cliente, e o sentinela, que analisou +22 mil ações de atendimento.",
+          highlights: [
+            "5 agentes autônomos",
+            "23 horas para 18 horas (-22%)",
+            "+800 chamados",
+            "+400 respostas públicas",
+            "+22 mil ações de atendimento",
+          ],
+        },
+        {
+          text: "Contribuí com o IA HUB, hub de chatbots dos produtos da Inside Sistemas com LLMs e RAG, reduzindo o tempo de resposta de 147 s para 27,8 s (-81%) e os erros de 4,8% para 0,3% e elevando a satisfação com as respostas de 71% para 85%.",
+          highlights: ["147 s para 27,8 s (-81%)", "4,8% para 0,3%", "71% para 85%"],
         },
       ],
     },
     {
       company: "Inside Sistemas",
-      role: "Analista de suporte · estágio",
-      start: "fev. 2026",
-      end: "jun. 2026",
+      role: "Analista de Suporte Estágio",
+      start: "Fev/2026",
+      end: "Jun/2026",
       location: "Toledo, PR",
       items: [
         {
-          text: "Reestruturação da documentação técnica dos sistemas da Inside, com organização e atenção a detalhes na atualização de conteúdo técnico, atualizando +250 artigos e tornando a base de conhecimento mais confiável.",
+          text: "Reestruturei a documentação técnica dos sistemas da Inside, atualizando +250 artigos da base de conhecimento.",
           highlights: ["+250 artigos"],
         },
       ],
@@ -50,12 +56,12 @@ export const experiences = {
       company: "Exército Brasileiro",
       hideOnResume: true,
       role: "Soldado",
-      start: "mar. 2024",
-      end: "jan. 2025",
+      start: "Mar/2024",
+      end: "Jan/2025",
       location: "Cascavel, PR",
       items: [
         {
-          text: "Suporte técnico e manutenção de equipamentos e sistemas de informática, garantindo o funcionamento dos recursos tecnológicos da unidade militar.",
+          text: "Prestei suporte técnico e fiz a manutenção de equipamentos e sistemas de informática, garantindo o funcionamento dos recursos tecnológicos da unidade militar.",
         },
       ],
     },
@@ -63,44 +69,47 @@ export const experiences = {
   en: [
     {
       company: "Inside Sistemas",
-      role: "Junior AI Analyst",
-      start: "Jul. 2026",
-      end: "present",
+      role: "Junior AI Analyst III",
+      start: "Jul/2026",
+      end: "Present",
       location: "Toledo, PR, Brazil",
       featured: true,
       items: [
         {
-          text: "Developed Data Hub, an internal portal with SSO and 5 modules that brings together the teams' data and routines, such as CS activities and playbooks, automated rules that create tasks and send emails, and per-screen access control.",
-          highlights: ["5 modules"],
-        },
-        {
-          text: "Developed more than 5 AI agents for automation and support in the service desk, including ticket-watcher, which reduced the median ticket resolution time from 23 to 18 hours, and ticket-copilot, which published a proposed resolution on more than 3,000 tickets, and ticket-resolve, which has sent more than 50 public resolution replies to customers based on IA HUB.",
+          text: "Built Data Hub, a 6-module internal portal used by managers, analysts, and developers that tracks 1,335 clients and more than 40,000 activities, runs email and WhatsApp campaigns, and gets more than 3,300 visits per month.",
           highlights: [
-            "more than 5 AI agents",
-            "23 to 18 hours",
-            "more than 3,000 tickets",
-            "more than 50 public resolution replies",
+            "6-module",
+            "1,335 clients",
+            "more than 40,000 activities",
+            "more than 3,300 visits per month",
           ],
         },
         {
-          text: "Developed IA HUB, an internal chatbot hub with LLMs and RAG that answers natural-language questions based on the product's code and documentation, with more than 60 active users and more than 300 interactions per day.",
+          text: "Implemented 5 autonomous agents for customer support, including ticket-watcher, which reduced the median ticket resolution time from 23 to 18 hours (-22%), ticket-resolve, which commented on more than 800 tickets and sent more than 400 public replies to customers, and sentinela, which analyzed more than 22,000 support actions.",
           highlights: [
-            "more than 60 active users",
-            "more than 300 interactions per day",
+            "5 autonomous agents",
+            "23 to 18 hours (-22%)",
+            "more than 800 tickets",
+            "more than 400 public replies",
+            "more than 22,000 support actions",
           ],
+        },
+        {
+          text: "Contributed to IA HUB, an LLM and RAG chatbot hub for Inside Sistemas' products, cutting the response time from 147 s to 27.8 s (-81%) and the error rate from 4.8% to 0.3%, and raising answer satisfaction from 71% to 85%.",
+          highlights: ["147 s to 27.8 s (-81%)", "4.8% to 0.3%", "71% to 85%"],
         },
       ],
     },
     {
       company: "Inside Sistemas",
       role: "Support Analyst Intern",
-      start: "Feb. 2026",
-      end: "Jun. 2026",
+      start: "Feb/2026",
+      end: "Jun/2026",
       location: "Toledo, PR, Brazil",
       items: [
         {
-          text: "Restructured the technical documentation of Inside's systems, organizing and carefully updating technical content across more than 250 articles and making the knowledge base more reliable.",
-          highlights: ["more than 250 articles"],
+          text: "Restructured the technical documentation of Inside's systems, updating more than 250 knowledge base articles.",
+          highlights: ["more than 250 knowledge base articles"],
         },
       ],
     },
@@ -108,8 +117,8 @@ export const experiences = {
       company: "Brazilian Army",
       hideOnResume: true,
       role: "Soldier",
-      start: "Mar. 2024",
-      end: "Jan. 2025",
+      start: "Mar/2024",
+      end: "Jan/2025",
       location: "Cascavel, PR, Brazil",
       items: [
         {
