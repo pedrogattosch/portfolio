@@ -4,8 +4,7 @@ import { ghostActionClass } from "./ui/styles";
 
 const aquametriaHref = "https://start-farm.vercel.app/";
 const financeAppProjectHref = "https://finance-app-site.vercel.app/";
-const githubHref = "https://github.com/pedrogattosch?tab=repositories";
-const orquestraHref = "https://orquestra-code.vercel.app/";
+const githubHref = "https://github.com/pedrogattosch?tab=repositories";const orquestraHref = "https://orquestra-code.vercel.app/";
 
 const orquestraContent = {
   pt: {
@@ -68,33 +67,51 @@ export const featuredProject = {
 };
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const orquestraResume = {
-  pt: {
-    title: "Orquestra",
-    href: orquestraHref,
-    items: [
-      {
-        text: "Aplicativo desktop que reúne agentes de código (Claude Code, Codex, etc.) em uma tela infinita, com terminais ligados por setas de comando e dependência.",
-      },
-      {
-        text: "Aumentou a produtividade ao permitir conduzir várias tarefas em paralelo, cada uma em seu worktree, com um terminal que abre e coordena os demais.",
-        highlights: ["várias tarefas em paralelo"],
-      },
-    ],
-  },
-  en: {
-    title: "Orquestra",
-    href: orquestraHref,
-    items: [
-      {
-        text: "Desktop app that brings coding agents (Claude Code, Codex, etc.) onto an infinite canvas, with terminals linked by command and dependency arrows.",
-      },
-      {
-        text: "Increased productivity by running several tasks in parallel, each on its own worktree, with a conductor terminal that opens and coordinates the others.",
-        highlights: ["several tasks in parallel"],
-      },
-    ],
-  },
+export const resumeProjects = {
+  pt: [
+    {
+      title: "Orquestra",
+      href: orquestraHref,
+      items: [
+        {
+          text: "Desenvolvi um app desktop para Ubuntu e Windows que reúne agentes de código numa tela infinita, cada um no seu worktree, com o qual já conduzi +10 agentes em paralelo.",
+          highlights: ["+10 agentes em paralelo"],
+        },
+      ],
+    },
+    {
+      title: "Aquametria",
+      href: aquametriaHref,
+      items: [
+        {
+          text: "Cofundei a startup, incubada na SprinT da UTFPR e originada do MVP campeão do Start Farm 2026, e construí a solução que troca a biometria manual feita a cada 7 a 15 dias por um acompanhamento mais frequente da biomassa.",
+          highlights: ["MVP campeão do Start Farm 2026"],
+        },
+      ],
+    },
+  ],
+  en: [
+    {
+      title: "Orquestra",
+      href: orquestraHref,
+      items: [
+        {
+          text: "Developed a desktop app for Ubuntu and Windows that brings coding agents onto an infinite canvas, each on its own worktree, which I have used to run more than 10 agents in parallel.",
+          highlights: ["more than 10 agents in parallel"],
+        },
+      ],
+    },
+    {
+      title: "Aquametria",
+      href: aquametriaHref,
+      items: [
+        {
+          text: "Co-founded the startup, incubated at UTFPR's SprinT and born from the winning MVP at Start Farm 2026, and engineered the solution that replaces manual biometric assessment every 7 to 15 days with more frequent biomass monitoring.",
+          highlights: ["winning MVP at Start Farm 2026"],
+        },
+      ],
+    },
+  ],
 };
 
 const secondaryProjects = [
